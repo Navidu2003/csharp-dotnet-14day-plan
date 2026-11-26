@@ -1,32 +1,31 @@
-# 14-Day C# & .NET Intensive Study Plan
+# C# & .NET 14-Day Intensive Study Plan
 
-A focused roadmap from C# fundamentals to a production-minded capstone project.
+A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web API backed by PostgreSQL, EF Core, Clean Architecture, and CQRS.
 
 ## Roadmap
 
 | Day | Focus | Status |
-| --- | --- | --- |
-| 01 | C# syntax, data types, type conversion, and basic exercises | Completed — [Day01_Basics](./Day01_Basics) |
-| 02 | Variables, operators, control flow, and loops | Planned |
-| 03 | Methods, parameters, and scope | Planned |
-| 04 | Object-oriented programming: classes, objects, and encapsulation | Planned |
-| 05 | Collections, exceptions, and LINQ fundamentals | Planned |
-| 06 | ASP.NET Core Web API foundations and project structure | Planned |
-| 07 | REST endpoints, routing, and request/response models | Planned |
-| 08 | Entity Framework Core and PostgreSQL integration | Planned |
-| 09 | Data validation, migrations, and API testing | Planned |
-| 10 | Authentication and authorization | Planned |
-| 11 | Production API features: logging, configuration, and error handling | Planned |
-| 12 | Clean Architecture and separation of concerns | Planned |
-| 13 | CQRS and Docker | Planned |
-| 14 | Capstone integration, review, and polish | Planned |
+| :--- | :--- | :--- |
+| 01 | Introduction to C# and .NET, environment setup, and 4 basic exercises | Completed — `Day01_Basics` |
+| 02 | Control flow, methods, and menu-driven Student Management console app | Completed — `Day02_StudentManagementConsole` |
+| 03 | Object-Oriented Programming (OOP), classes, interfaces, and SOLID basics | Planned |
+| 04 | Collections, exception handling, and LINQ | Planned |
+| 05 | Modern & intermediate C#: generics, records, nullable types, and `async`/`await` | Planned |
+| 06 | ASP.NET Core and Web API fundamentals | Planned |
+| 07 | Dependency Injection (DI) and layered application structure | Planned |
+| 08 | PostgreSQL and Entity Framework Core (Code-First & migrations) | Planned |
+| 09 | Complete CRUD operations with EF Core | Planned |
+| 10 | DTO validation, JWT authentication, and authorization | Planned |
+| 11 | Production API features: global error handling, logging, pagination, and CORS | Planned |
+| 12 | Clean Architecture, CQRS, and automated testing (xUnit & Moq) | Planned |
+| 13 | Deployment, Docker, Docker Compose, and GitHub Actions CI/CD | Planned |
+| 14 | Capstone – Task Management Web API integration and review | Planned |
 
 ## Projects
-
-- `Day01_Basics` — completed C# fundamentals exercises.
-- `StudentManagementAPI` — upcoming ASP.NET Core and PostgreSQL project.
-- `TaskManagementCapstone` — upcoming capstone project.
+- `Day01_Basics` — C# fundamentals and 4 starter console exercises.
+- `Day02_StudentManagementConsole` — Menu-driven console Student Management app with methods and 8 logic exercises.
+- `StudentManagementAPI` — Upcoming ASP.NET Core and PostgreSQL Web API project.
+- `TaskManagementCapstone` — Upcoming final capstone project.
 
 ## Notes
-
-Study notes are in the [`notes/`](./notes) directory.
+Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, etc.).
