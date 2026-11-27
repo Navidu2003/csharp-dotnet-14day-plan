@@ -8,7 +8,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | :--- | :--- | :--- |
 | 01 | Introduction to C# and .NET, environment setup, and 4 basic exercises | Completed - `Day01_Basics` |
 | 02 | Control flow, methods, and menu-driven Student Management console app | Completed - `Day02_StudentManagementConsole` |
-| 03 | Object-Oriented Programming (OOP), classes, interfaces, and SOLID basics | Completed - `Day02_StudentManagementConsole` (OOP & SOLID Refactor) |
+| 03 | Object-Oriented Programming (OOP), classes, interfaces, and SOLID basics | Completed - `Day03_StudentManagementOOP` |
 | 04 | Collections, exception handling, and LINQ | Planned |
 | 05 | Modern & intermediate C#: generics, records, nullable types, and `async`/`await` | Planned |
 | 06 | ASP.NET Core and Web API fundamentals | Planned |
@@ -23,7 +23,8 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 
 ## Projects
 - `Day01_Basics` - C# fundamentals and 4 starter console exercises.
-- `Day02_StudentManagementConsole` - Menu-driven Student Management console app refactored with OOP, SOLID principles, and Update Student feature.
+- Day02_StudentManagementConsole - Menu-driven console Student Management app with methods and 8 logic exercises.
+- Day03_StudentManagementOOP - Refactored OOP & SOLID Student Management console app with Update Student feature.
 - `StudentManagementAPI` - Upcoming ASP.NET Core and PostgreSQL Web API project.
 - `TaskManagementCapstone` - Upcoming final capstone project.
 
