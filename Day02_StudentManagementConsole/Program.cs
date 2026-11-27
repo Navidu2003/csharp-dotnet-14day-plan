@@ -1,199 +1,183 @@
-﻿using Day02_StudentManagementConsole.Interfaces;
-using Day02_StudentManagementConsole.Models;
-using Day02_StudentManagementConsole.Services;
+﻿using System;
+using System.Collections.Generic;
 
-IStudentService studentService = new StudentService();
+// In-memory storage for Day 2
+List<int> studentIds = new();
+List<string> studentNames = new();
+List<double> studentMarks = new();
+
 bool isRunning = true;
 
 do
 {
     ShowMenu();
-    Console.Write("Select an option (1-7): ");
+    Console.Write("Select an option (1-6): ");
     string? choice = Console.ReadLine();
 
     switch (choice)
     {
         case "1":
-            HandleAddStudent();
+            AddStudent();
             break;
         case "2":
-            HandleListStudents();
+            ListAllStudents();
             break;
         case "3":
-            HandleSearchStudent();
+            SearchStudent();
             break;
         case "4":
-            HandleUpdateStudent();
+            ShowClassStatistics();
             break;
         case "5":
-            HandleStatistics();
-            break;
-        case "6":
             RunLogicExercises();
             break;
-        case "7":
+        case "6":
             isRunning = false;
             Console.WriteLine("Exiting Student Management System. Goodbye!");
             break;
         default:
-            Console.WriteLine("Invalid option! Please enter a number between 1 and 7.\n");
+            Console.WriteLine("Invalid option! Please enter a number between 1 and 6.\n");
             break;
     }
 } while (isRunning);
 
+// --- Methods Separated by Responsibility ---
+
 void ShowMenu()
 {
-    Console.WriteLine("\n====================================================");
-    Console.WriteLine("   STUDENT MANAGEMENT SYSTEM (DAY 03 - OOP EDITION) ");
-    Console.WriteLine("====================================================");
+    Console.WriteLine("\n==========================================");
+    Console.WriteLine("   STUDENT MANAGEMENT SYSTEM (DAY 02)     ");
+    Console.WriteLine("==========================================");
     Console.WriteLine("1. Add New Student");
     Console.WriteLine("2. List All Students");
     Console.WriteLine("3. Search Student by Name");
-    Console.WriteLine("4. Update Student Details (New)");
-    Console.WriteLine("5. Calculate Class Average & Pass/Fail Report");
-    Console.WriteLine("6. Run Logic Exercises (8 Exercises)");
-    Console.WriteLine("7. Exit");
-    Console.WriteLine("----------------------------------------------------");
+    Console.WriteLine("4. Calculate Class Average & Pass/Fail Report");
+    Console.WriteLine("5. Run Logic Exercises (8 Exercises)");
+    Console.WriteLine("6. Exit");
+    Console.WriteLine("------------------------------------------");
 }
 
-void HandleAddStudent()
+void AddStudent()
 {
-    try
-    {
-        Console.Write("\nEnter Student ID (number): ");
-        if (!int.TryParse(Console.ReadLine(), out int id))
-        {
-            Console.WriteLine("Invalid ID! Must be a number.");
-            return;
-        }
-
-        Console.Write("Enter Student Name: ");
-        string name = Console.ReadLine() ?? "";
-
-        Console.Write("Enter Course (leave blank for Computer Engineering): ");
-        string course = Console.ReadLine() ?? "";
-
-        Console.Write("Enter Student Marks (0 - 100): ");
-        if (!double.TryParse(Console.ReadLine(), out double marks))
-        {
-            Console.WriteLine("Invalid marks! Must be a number.");
-            return;
-        }
-
-        var student = new Student(id, name, marks, course);
-        studentService.AddStudent(student);
-        Console.WriteLine($"Student '{student.Name}' added successfully!");
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Error: {ex.Message}");
-    }
-}
-
-void HandleListStudents()
-{
-    Console.WriteLine("\n--- Enrolled Students ---");
-    var students = studentService.GetAllStudents();
-    if (students.Count == 0)
-    {
-        Console.WriteLine("No students found in the system.");
-        return;
-    }
-
-    foreach (var student in students)
-    {
-        Console.WriteLine(student.GetSummary());
-    }
-}
-
-void HandleSearchStudent()
-{
-    Console.Write("\nEnter name to search: ");
-    string? query = Console.ReadLine();
-    if (string.IsNullOrWhiteSpace(query)) return;
-
-    var matches = studentService.SearchStudentsByName(query);
-    if (matches.Count == 0)
-    {
-        Console.WriteLine($"No student matched '{query}'.");
-        return;
-    }
-
-    foreach (var student in matches)
-    {
-        Console.WriteLine($"Found -> {student.GetSummary()}");
-    }
-}
-
-void HandleUpdateStudent()
-{
-    Console.Write("\nEnter Student ID to update: ");
+    Console.Write("\nEnter Student ID (number): ");
     if (!int.TryParse(Console.ReadLine(), out int id))
     {
         Console.WriteLine("Invalid ID! Must be a number.");
         return;
     }
 
-    var existing = studentService.GetStudentById(id);
-    if (existing == null)
+    if (studentIds.Contains(id))
     {
-        Console.WriteLine($"No student found with ID {id}.");
+        Console.WriteLine("A student with this ID already exists!");
         return;
     }
 
-    Console.WriteLine($"Current Details -> {existing.GetSummary()}");
-    Console.WriteLine("(Press Enter to keep existing value)");
-
-    try
+    Console.Write("Enter Student Name: ");
+    string? name = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(name))
     {
-        Console.Write($"New Name [{existing.Name}]: ");
-        string? newName = Console.ReadLine();
-
-        Console.Write($"New Course [{existing.CourseName}]: ");
-        string? newCourse = Console.ReadLine();
-
-        Console.Write($"New Marks [{existing.Marks}]: ");
-        string? marksInput = Console.ReadLine();
-        double? newMarks = null;
-
-        if (!string.IsNullOrWhiteSpace(marksInput))
-        {
-            if (!double.TryParse(marksInput, out double parsedMarks))
-            {
-                Console.WriteLine("Invalid marks format! Update cancelled.");
-                return;
-            }
-            newMarks = parsedMarks;
-        }
-
-        bool updated = studentService.UpdateStudent(id, newName, newMarks, newCourse);
-        Console.WriteLine(updated ? "Student updated successfully!" : "Failed to update student.");
+        Console.WriteLine("Name cannot be empty!");
+        return;
     }
-    catch (Exception ex)
+
+    Console.Write("Enter Student Marks (0 - 100): ");
+    if (!double.TryParse(Console.ReadLine(), out double marks) || marks < 0 || marks > 100)
     {
-        Console.WriteLine($"Update Error: {ex.Message}");
+        Console.WriteLine("Invalid marks! Enter a value between 0 and 100.");
+        return;
+    }
+
+    studentIds.Add(id);
+    studentNames.Add(name.Trim());
+    studentMarks.Add(marks);
+
+    Console.WriteLine($"Student '{name.Trim()}' added successfully!");
+}
+
+void ListAllStudents()
+{
+    Console.WriteLine("\n--- Enrolled Students ---");
+    if (studentIds.Count == 0)
+    {
+        Console.WriteLine("No students found in the system.");
+        return;
+    }
+
+    for (int i = 0; i < studentIds.Count; i++)
+    {
+        string grade = GetGrade(studentMarks[i]);
+        string status = IsPassed(studentMarks[i]) ? "PASS" : "FAIL";
+        Console.WriteLine($"ID: {studentIds[i]} | Name: {studentNames[i]} | Marks: {studentMarks[i]:F1} | Grade: {grade} | Status: {status}");
     }
 }
 
-void HandleStatistics()
+void SearchStudent()
+{
+    Console.Write("\nEnter name to search: ");
+    string? query = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(query)) return;
+
+    bool found = false;
+    for (int i = 0; i < studentNames.Count; i++)
+    {
+        if (studentNames[i].Contains(query.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"Found -> ID: {studentIds[i]} | Name: {studentNames[i]} | Marks: {studentMarks[i]:F1} | Grade: {GetGrade(studentMarks[i])}");
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        Console.WriteLine($"No student matched '{query}'.");
+    }
+}
+
+void ShowClassStatistics()
 {
     Console.WriteLine("\n--- Class Performance Summary ---");
-    var stats = studentService.GetStatistics();
-    if (stats.Total == 0)
+    if (studentMarks.Count == 0)
     {
         Console.WriteLine("No data available to calculate statistics.");
         return;
     }
 
-    Console.WriteLine($"Total Students : {stats.Total}");
-    Console.WriteLine($"Class Average  : {stats.Average:F2}");
-    Console.WriteLine($"Passed (>= 50) : {stats.Passed}");
-    Console.WriteLine($"Failed (< 50)  : {stats.Failed}");
+    double total = 0;
+    int passCount = 0;
+
+    foreach (double mark in studentMarks)
+    {
+        total += mark;
+        if (IsPassed(mark)) passCount++;
+    }
+
+    double average = total / studentMarks.Count;
+    int failCount = studentMarks.Count - passCount;
+
+    Console.WriteLine($"Total Students : {studentMarks.Count}");
+    Console.WriteLine($"Class Average  : {average:F2}");
+    Console.WriteLine($"Passed (>= 50) : {passCount}");
+    Console.WriteLine($"Failed (< 50)  : {failCount}");
 }
 
+// Helper Methods (Switch Expression & Optional Parameter)
+string GetGrade(double marks) => marks switch
+{
+    >= 75 => "A",
+    >= 65 => "B",
+    >= 50 => "C",
+    >= 35 => "S",
+    _ => "F"
+};
+
+bool IsPassed(double marks, double passMark = 50.0) => marks >= passMark;
+
+// 8 Logic Exercises required by the Day 2 Plan
 void RunLogicExercises()
 {
     Console.WriteLine("\n=== 8 Logic Exercises ===");
+
+    // 1. FizzBuzz (1 to 15)
     Console.Write("1. FizzBuzz (1-15): ");
     for (int i = 1; i <= 15; i++)
     {
@@ -207,13 +191,27 @@ void RunLogicExercises()
         Console.Write($"{res} ");
     }
     Console.WriteLine();
+
+    // 2. Factorial
     Console.WriteLine($"2. Factorial of 5: {CalculateFactorial(5)}");
+
+    // 3. Prime Number Check
     Console.WriteLine($"3. Is 17 Prime?: {IsPrime(17)}");
+
+    // 4. Reverse String
     Console.WriteLine($"4. Reverse of 'Navidu': {ReverseString("Navidu")}");
+
+    // 5. Palindrome Check
     Console.WriteLine($"5. Is 'level' Palindrome?: {IsPalindrome("level")}");
+
+    // 6. Sum of Digits
     Console.WriteLine($"6. Sum of digits (1234): {SumOfDigits(1234)}");
+
+    // 7. Fibonacci Series (First 7 numbers)
     Console.Write("7. Fibonacci (7 terms): ");
     PrintFibonacci(7);
+
+    // 8. Multiplication Table (5 times table up to 5)
     Console.Write("8. Multiplication Table of 5: ");
     for (int i = 1; i <= 5; i++) Console.Write($"{5 * i} ");
     Console.WriteLine();
@@ -247,13 +245,23 @@ bool IsPalindrome(string text) =>
 int SumOfDigits(int num)
 {
     int sum = 0;
-    while (num > 0) { sum += num % 10; num /= 10; }
+    while (num > 0)
+    {
+        sum += num % 10;
+        num /= 10;
+    }
     return sum;
 }
 
 void PrintFibonacci(int count)
 {
     int a = 0, b = 1;
-    for (int i = 0; i < count; i++) { Console.Write($"{a} "); int next = a + b; a = b; b = next; }
+    for (int i = 0; i < count; i++)
+    {
+        Console.Write($"{a} ");
+        int next = a + b;
+        a = b;
+        b = next;
+    }
     Console.WriteLine();
 }
