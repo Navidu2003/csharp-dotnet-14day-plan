@@ -9,7 +9,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | 01 | Introduction to C# and .NET, environment setup, and 4 basic exercises | Completed - `Day01_Basics` |
 | 02 | Control flow, methods, and menu-driven Student Management console app | Completed - `Day02_StudentManagementConsole` |
 | 03 | Object-Oriented Programming (OOP), classes, interfaces, and SOLID basics | Completed - `Day03_StudentManagementOOP` |
-| 04 | Collections, exception handling, and LINQ | Planned |
+| 04 | Collections, exception handling, and LINQ | Completed - `day-04` branch (`Day04_CollectionsLinqExceptions`) |
 | 05 | Modern & intermediate C#: generics, records, nullable types, and `async`/`await` | Planned |
 | 06 | ASP.NET Core and Web API fundamentals | Planned |
 | 07 | Dependency Injection (DI) and layered application structure | Planned |
