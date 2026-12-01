@@ -10,7 +10,6 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | 02 | Control flow, methods, and menu-driven Student Management console app | Completed - `Day02_StudentManagementConsole` |
 | 03 | Object-Oriented Programming (OOP), classes, interfaces, and SOLID basics | Completed - `Day03_StudentManagementOOP` |
 | 04 | Collections, exception handling, and LINQ | Completed - `Day04_CollectionsLinqExceptions` |
-- Day05_ModernCSharpAsync - Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and Task.WhenAll.
 | 05 | Modern & intermediate C#: generics, records, nullable types, and async/await | Completed - `Day05_ModernCSharpAsync` |
 | 06 | ASP.NET Core and Web API fundamentals | Planned |
 | 07 | Dependency Injection (DI) and layered application structure | Planned |
@@ -28,11 +27,10 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 - `Day02_StudentManagementConsole` - Menu-driven console Student Management app with methods and 8 logic exercises.
 - `Day03_StudentManagementOOP` - Refactored OOP & SOLID Student Management console app with Update Student feature.
 - `Day04_CollectionsLinqExceptions` - Student Management app using Dictionary, HashSet, custom exceptions, and LINQ analytics.
-- Day05_ModernCSharpAsync - Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and Task.WhenAll.
+- `Day05_ModernCSharpAsync` - Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and Task.WhenAll.
 - `StudentManagementAPI` - Upcoming ASP.NET Core and PostgreSQL Web API project.
 - `TaskManagementCapstone` - Upcoming final capstone project.
 
 ## Notes
 
-Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, etc.).
-
+Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, etc.).
