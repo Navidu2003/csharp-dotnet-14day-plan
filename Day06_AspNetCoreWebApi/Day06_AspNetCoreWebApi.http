@@ -1,0 +1,6 @@
+@Day06_AspNetCoreWebApi_HostAddress = http://localhost:5255
+
+GET {{Day06_AspNetCoreWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
