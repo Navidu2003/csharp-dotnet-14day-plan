@@ -1,4 +1,8 @@
-﻿namespace Day05_ModernCSharpAsync.Exceptions;
+﻿// ============================================================================
+// 1. CUSTOM EXCEPTIONS (Exceptions/StudentExceptions.cs)
+// Purpose: Handle domain-specific errors cleanly without crashing the app
+// ============================================================================
+namespace Day05_ModernCSharpAsync.Exceptions;
 
 public class StudentNotFoundException : Exception
 {

@@ -1,4 +1,8 @@
-﻿namespace Day05_ModernCSharpAsync.Interfaces;
+﻿// ============================================================================
+// 5. GENERIC REPOSITORY INTERFACE (Interfaces/IRepository.cs)
+// Concepts: Generics (<TKey, TEntity>), type constraints, Task<T>, CancellationToken
+// ============================================================================
+namespace Day05_ModernCSharpAsync.Interfaces;
 
 public interface IRepository<TKey, TEntity>
     where TKey : notnull

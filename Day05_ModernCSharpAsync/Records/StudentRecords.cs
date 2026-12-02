@@ -1,6 +1,9 @@
-﻿namespace Day05_ModernCSharpAsync.Records;
+﻿// ============================================================================
+// 4. IMMUTABLE C# RECORDS & GENERIC RECORD WRAPPER (Records/StudentRecords.cs)
+// Concepts: Positional records, value equality, read-only DTOs, OperationResult<T>
+// ============================================================================
+namespace Day05_ModernCSharpAsync.Records;
 
-// Immutable Positional Record for read-only student presentation
 public record StudentDto(
     int Id,
     string Name,
@@ -11,7 +14,6 @@ public record StudentDto(
     string ContactEmail
 );
 
-// Immutable Record for LINQ + Async Course Summary
 public record CourseAnalyticsRecord(
     string CourseName,
     int StudentCount,
@@ -19,7 +21,6 @@ public record CourseAnalyticsRecord(
     double HighestMarks
 );
 
-// Generic Immutable Record wrapping async operation results
 public record OperationResult<T>(
     bool Success,
     string Message,
