@@ -1,4 +1,9 @@
-﻿using Day05_ModernCSharpAsync.Interfaces;
+﻿// ============================================================================
+// 6. THREAD-SAFE ASYNC REPOSITORY (Repositories/InMemoryRepository.cs)
+// Concepts: ConcurrentDictionary, async/await I/O simulation, CancellationToken
+// ============================================================================
+using System.Collections.Concurrent;
+using Day05_ModernCSharpAsync.Interfaces;
 
 namespace Day05_ModernCSharpAsync.Repositories;
 
@@ -6,11 +11,11 @@ public class InMemoryRepository<TKey, TEntity> : IRepository<TKey, TEntity>
     where TKey : notnull
     where TEntity : class
 {
-    private readonly Dictionary<TKey, TEntity> _store = new();
+    private readonly ConcurrentDictionary<TKey, TEntity> _store = new();
 
     public async Task AddAsync(TKey key, TEntity entity, CancellationToken ct = default)
     {
-        await Task.Delay(50, ct); // Simulates async DB I/O
+        await Task.Delay(50, ct);
         _store[key] = entity;
     }
 
@@ -28,6 +33,7 @@ public class InMemoryRepository<TKey, TEntity> : IRepository<TKey, TEntity>
 
     public async Task<bool> ExistsAsync(TKey key, CancellationToken ct = default)
     {
+        ct.ThrowIfCancellationRequested();
         await Task.Yield();
         return _store.ContainsKey(key);
     }
@@ -35,6 +41,6 @@ public class InMemoryRepository<TKey, TEntity> : IRepository<TKey, TEntity>
     public async Task<bool> DeleteAsync(TKey key, CancellationToken ct = default)
     {
         await Task.Delay(30, ct);
-        return _store.Remove(key);
+        return _store.TryRemove(key, out _);
     }
 }

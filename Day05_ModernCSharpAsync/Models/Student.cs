@@ -1,4 +1,8 @@
-﻿namespace Day05_ModernCSharpAsync.Models;
+﻿// ============================================================================
+// 2. DOMAIN MODEL, NULLABILITY & PATTERN MATCHING (Models/Student.cs)
+// Concepts: Nullable Reference Type (string? Email) & switch expression
+// ============================================================================
+namespace Day05_ModernCSharpAsync.Models;
 
 public class Student
 {
@@ -7,7 +11,7 @@ public class Student
     public int Id { get; }
     public string Name { get; set; }
     public string CourseName { get; set; }
-    public string? Email { get; set; } // Nullable Reference Type
+    public string? Email { get; set; }
 
     public double Marks
     {

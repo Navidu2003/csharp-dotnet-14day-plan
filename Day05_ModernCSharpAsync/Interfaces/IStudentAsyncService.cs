@@ -1,4 +1,8 @@
-﻿using Day05_ModernCSharpAsync.Models;
+﻿// ============================================================================
+// 7. ASYNC SERVICE INTERFACE (Interfaces/IStudentAsyncService.cs)
+// Concepts: Abstraction layer for async business operations
+// ============================================================================
+using Day05_ModernCSharpAsync.Models;
 using Day05_ModernCSharpAsync.Records;
 
 namespace Day05_ModernCSharpAsync.Interfaces;

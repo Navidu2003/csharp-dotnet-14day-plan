@@ -1,4 +1,9 @@
-﻿using Day05_ModernCSharpAsync.Exceptions;
+﻿// ============================================================================
+// 8. ASYNC SERVICE IMPLEMENTATION (Services/StudentAsyncService.cs)
+// Concepts: Delegate Events (Action<T>), Extension usage, LINQ Lambdas, Task.WhenAll
+// ============================================================================
+using Day05_ModernCSharpAsync.Exceptions;
+using Day05_ModernCSharpAsync.Extensions;
 using Day05_ModernCSharpAsync.Interfaces;
 using Day05_ModernCSharpAsync.Models;
 using Day05_ModernCSharpAsync.Records;
@@ -9,12 +14,13 @@ public class StudentAsyncService : IStudentAsyncService
 {
     private readonly IRepository<int, Student> _repository;
 
+    public event Action<StudentDto>? StudentRegistered;
+
     public StudentAsyncService(IRepository<int, Student> repository)
     {
         _repository = repository;
     }
 
-    // Helper mapping Entity -> Immutable Record with null-coalescing
     private static StudentDto MapToDto(Student s) => new(
         Id: s.Id,
         Name: s.Name,
@@ -22,7 +28,7 @@ public class StudentAsyncService : IStudentAsyncService
         Marks: s.Marks,
         Grade: s.GetGrade(),
         IsPassed: s.IsPassed(),
-        ContactEmail: s.Email ?? "N/A (No email provided)"
+        ContactEmail: s.Email.ToDisplayName()
     );
 
     public async Task<OperationResult<StudentDto>> RegisterStudentAsync(Student student, CancellationToken ct = default)
@@ -31,7 +37,10 @@ public class StudentAsyncService : IStudentAsyncService
             throw new DuplicateStudentException(student.Id);
 
         await _repository.AddAsync(student.Id, student, ct);
-        return new OperationResult<StudentDto>(true, "Student registered asynchronously.", MapToDto(student));
+
+        var dto = MapToDto(student);
+        StudentRegistered?.Invoke(dto);
+        return new OperationResult<StudentDto>(true, "Student registered asynchronously.", dto);
     }
 
     public async Task<StudentDto> GetStudentDtoByIdAsync(int id, CancellationToken ct = default)
@@ -72,7 +81,6 @@ public class StudentAsyncService : IStudentAsyncService
         return new OperationResult<bool>(true, $"Student {id} removed.", true);
     }
 
-    // Demonstrates Task.WhenAll running parallel async tasks per course
     public async Task<IReadOnlyList<CourseAnalyticsRecord>> GenerateParallelCourseAnalyticsAsync(CancellationToken ct = default)
     {
         var allStudents = await _repository.GetAllAsync(ct);
@@ -81,7 +89,7 @@ public class StudentAsyncService : IStudentAsyncService
             .GroupBy(s => s.CourseName)
             .Select(async group =>
             {
-                await Task.Delay(60, ct); // Simulated parallel report generation per course
+                await Task.Delay(60, ct);
                 return new CourseAnalyticsRecord(
                     CourseName: group.Key,
                     StudentCount: group.Count(),
