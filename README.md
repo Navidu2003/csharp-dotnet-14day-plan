@@ -12,7 +12,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | **04** | Collections, exception handling, and LINQ | Completed - `Day04_CollectionsLinqExceptions` |
 | **05** | Modern & intermediate C#: generics, records, nullable types, and async/await | Completed - `Day05_ModernCSharpAsync` |
 | **06** | ASP.NET Core and Web API fundamentals | Completed - `Day06_AspNetCoreWebApi` |
-| **07** | Dependency Injection (DI) and layered application structure | Planned |
+| **07** | Dependency Injection (DI) and layered application structure | Completed - `Day07_LayeredDiArchitecture` |
 | **08** | PostgreSQL and Entity Framework Core (Code-First & migrations) | Planned |
 | **09** | Complete CRUD operations with EF Core | Planned |
 | **10** | DTO validation, JWT authentication, and authorization | Planned |
@@ -29,9 +29,10 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 - **`Day04_CollectionsLinqExceptions`**: Student Management app using Dictionary, HashSet, custom exceptions, and LINQ analytics.
 - **`Day05_ModernCSharpAsync`**: Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and `Task.WhenAll`.
 - **`Day06_AspNetCoreWebApi`**: RESTful ASP.NET Core Web API with CRUD, query filtering, LINQ analytics, DTO validation, DI lifetimes (`Singleton`/`Scoped`/`Transient`), custom middlewares, and Swagger UI.
+- **`Day07_LayeredDiArchitecture`**: Multi-project Clean Layered Web API (`Domain`, `Application`, `Infrastructure`, `Api`) featuring modular DI extensions, `IOptions<T>`, `IServiceScopeFactory` background worker, and `.NET 8` Keyed Services.
 - **`StudentManagementAPI`**: Upcoming ASP.NET Core and PostgreSQL Web API project.
 - **`TaskManagementCapstone`**: Upcoming final capstone project.
 
 ## Notes
 
-Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, etc.).
+Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, etc.).
