@@ -13,7 +13,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | **05** | Modern & intermediate C#: generics, records, nullable types, and async/await | Completed - `Day05_ModernCSharpAsync` |
 | **06** | ASP.NET Core and Web API fundamentals | Completed - `Day06_AspNetCoreWebApi` |
 | **07** | Dependency Injection (DI) and layered application structure | Completed - `Day07_LayeredDiArchitecture` |
-| **08** | PostgreSQL and Entity Framework Core (Code-First & migrations) | Planned |
+| **08** | PostgreSQL and Entity Framework Core (Code-First & migrations) | Completed - `StudentManagementAPI` |
 | **09** | Complete CRUD operations with EF Core | Planned |
 | **10** | DTO validation, JWT authentication, and authorization | Planned |
 | **11** | Production API features: global error handling, logging, pagination, and CORS | Planned |
@@ -30,9 +30,9 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 - **`Day05_ModernCSharpAsync`**: Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and `Task.WhenAll`.
 - **`Day06_AspNetCoreWebApi`**: RESTful ASP.NET Core Web API with CRUD, query filtering, LINQ analytics, DTO validation, DI lifetimes (`Singleton`/`Scoped`/`Transient`), custom middlewares, and Swagger UI.
 - **`Day07_LayeredDiArchitecture`**: Multi-project Clean Layered Web API (`Domain`, `Application`, `Infrastructure`, `Api`) featuring modular DI extensions, `IOptions<T>`, `IServiceScopeFactory` background worker, and `.NET 8` Keyed Services.
-- **`StudentManagementAPI`**: Upcoming ASP.NET Core and PostgreSQL Web API project.
+- **`StudentManagementAPI`**: ASP.NET Core Web API backed by PostgreSQL and Entity Framework Core 8 (Code-First migrations, Fluent API configurations, and 1-to-Many `Course`–`Student` relationships).
 - **`TaskManagementCapstone`**: Upcoming final capstone project.
 
 ## Notes
 
-Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, etc.).
+Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, `day08.md`, etc.).
