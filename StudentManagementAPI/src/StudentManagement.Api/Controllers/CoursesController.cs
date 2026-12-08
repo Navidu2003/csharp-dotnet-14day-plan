@@ -8,19 +8,19 @@ namespace StudentManagement.Api.Controllers;
 [Route("api/[controller]")]
 public sealed class CoursesController : ControllerBase
 {
-    private readonly AcademicService _service;
+    private readonly IAcademicService _service;
 
-    public CoursesController(AcademicService service) => _service = service;
+    public CoursesController(IAcademicService service) => _service = service;
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<CourseResponseDto>>> GetAll(CancellationToken ct) =>
         Ok(await _service.GetCoursesAsync(ct));
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<CourseResponseDto>> GetById(int id, CancellationToken ct)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<CourseResponseDto>> GetById(Guid id, CancellationToken ct)
     {
         var course = await _service.GetCourseByIdAsync(id, ct);
-        return course is null ? NotFound(new { message = $"Course {id} not found." }) : Ok(course);
+        return course is null ? NotFound(new { message = $"Course '{id}' not found." }) : Ok(course);
     }
 
     [HttpPost]
@@ -30,17 +30,17 @@ public sealed class CoursesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
-    [HttpPut("{id:int}")]
-    public async Task<ActionResult<CourseResponseDto>> Update(int id, UpdateCourseRequest request, CancellationToken ct)
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<CourseResponseDto>> Update(Guid id, UpdateCourseRequest request, CancellationToken ct)
     {
         var updated = await _service.UpdateCourseAsync(id, request, ct);
-        return updated is null ? NotFound(new { message = $"Course {id} not found." }) : Ok(updated);
+        return updated is null ? NotFound(new { message = $"Course '{id}' not found." }) : Ok(updated);
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {
         var deleted = await _service.DeleteCourseAsync(id, ct);
-        return deleted ? NoContent() : NotFound(new { message = $"Course {id} not found." });
+        return deleted ? NoContent() : NotFound(new { message = $"Course '{id}' not found." });
     }
 }

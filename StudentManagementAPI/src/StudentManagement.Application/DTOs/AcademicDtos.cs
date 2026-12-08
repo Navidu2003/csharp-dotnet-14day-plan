@@ -13,7 +13,7 @@ public record UpdateCourseRequest(
     [Range(1, 10)] int Credits);
 
 public record CourseResponseDto(
-    int Id,
+    Guid Id,
     string Code,
     string Name,
     int Credits,
@@ -23,25 +23,25 @@ public record CreateStudentRequest(
     [Required, MaxLength(100)] string Name,
     [Required, EmailAddress, MaxLength(150)] string Email,
     [Range(0, 100)] double Marks,
-    [Range(1, int.MaxValue)] int CourseId);
+    [Required] Guid CourseId);
 
 public record UpdateStudentRequest(
     [Required, MaxLength(100)] string Name,
     [Required, EmailAddress, MaxLength(150)] string Email,
     [Range(0, 100)] double Marks,
-    [Range(1, int.MaxValue)] int CourseId);
+    [Required] Guid CourseId);
 
 public record PatchStudentMarksRequest(
     [Range(0, 100)] double Marks);
 
 public record StudentResponseDto(
-    int Id,
+    Guid Id,
     string Name,
     string Email,
     double Marks,
     string Grade,
     bool IsPassed,
-    int CourseId,
+    Guid CourseId,
     string CourseCode,
     string CourseName,
     DateTime UpdatedAtUtc);

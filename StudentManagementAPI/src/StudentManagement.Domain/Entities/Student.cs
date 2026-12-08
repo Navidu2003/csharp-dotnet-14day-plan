@@ -4,24 +4,25 @@ namespace StudentManagement.Domain.Entities;
 
 public class Student
 {
-    public int Id { get; private set; }
+    public Guid Id { get; private set; } = Guid.NewGuid();
     public string Name { get; private set; } = string.Empty;
     public string Email { get; private set; } = string.Empty;
     public double Marks { get; private set; }
-    public int CourseId { get; private set; }
+    public Guid CourseId { get; private set; }
     public Course? Course { get; private set; }
     public DateTime EnrolledAtUtc { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAtUtc { get; private set; } = DateTime.UtcNow;
 
     private Student() { }
 
-    public Student(string name, string email, double marks, int courseId)
+    public Student(string name, string email, double marks, Guid courseId)
     {
+        Id = Guid.NewGuid();
         EnrolledAtUtc = DateTime.UtcNow;
         UpdateDetails(name, email, marks, courseId);
     }
 
-    public void UpdateDetails(string name, string email, double marks, int courseId)
+    public void UpdateDetails(string name, string email, double marks, Guid courseId)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new DomainException("Student name cannot be empty.");
@@ -29,7 +30,7 @@ public class Student
             throw new DomainException("A valid student email is required.");
         if (marks < 0 || marks > 100)
             throw new DomainException("Marks must be between 0 and 100.");
-        if (courseId <= 0)
+        if (courseId == Guid.Empty)
             throw new DomainException("A valid CourseId is required.");
 
         Name = name.Trim();

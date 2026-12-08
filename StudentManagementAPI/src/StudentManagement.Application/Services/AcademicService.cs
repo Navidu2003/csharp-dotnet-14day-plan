@@ -9,17 +9,17 @@ namespace StudentManagement.Application.Services;
 public interface IAcademicService
 {
     Task<IReadOnlyList<CourseResponseDto>> GetCoursesAsync(CancellationToken ct = default);
-    Task<CourseResponseDto?> GetCourseByIdAsync(int id, CancellationToken ct = default);
+    Task<CourseResponseDto?> GetCourseByIdAsync(Guid id, CancellationToken ct = default);
     Task<CourseResponseDto> CreateCourseAsync(CreateCourseRequest request, CancellationToken ct = default);
-    Task<CourseResponseDto?> UpdateCourseAsync(int id, UpdateCourseRequest request, CancellationToken ct = default);
-    Task<bool> DeleteCourseAsync(int id, CancellationToken ct = default);
+    Task<CourseResponseDto?> UpdateCourseAsync(Guid id, UpdateCourseRequest request, CancellationToken ct = default);
+    Task<bool> DeleteCourseAsync(Guid id, CancellationToken ct = default);
 
-    Task<IReadOnlyList<StudentResponseDto>> GetStudentsAsync(int? courseId = null, bool? passedOnly = null, CancellationToken ct = default);
-    Task<StudentResponseDto?> GetStudentByIdAsync(int id, CancellationToken ct = default);
+    Task<IReadOnlyList<StudentResponseDto>> GetStudentsAsync(Guid? courseId = null, bool? passedOnly = null, CancellationToken ct = default);
+    Task<StudentResponseDto?> GetStudentByIdAsync(Guid id, CancellationToken ct = default);
     Task<StudentResponseDto> CreateStudentAsync(CreateStudentRequest request, CancellationToken ct = default);
-    Task<StudentResponseDto?> UpdateStudentAsync(int id, UpdateStudentRequest request, CancellationToken ct = default);
-    Task<StudentResponseDto?> PatchStudentMarksAsync(int id, PatchStudentMarksRequest request, CancellationToken ct = default);
-    Task<bool> DeleteStudentAsync(int id, CancellationToken ct = default);
+    Task<StudentResponseDto?> UpdateStudentAsync(Guid id, UpdateStudentRequest request, CancellationToken ct = default);
+    Task<StudentResponseDto?> PatchStudentMarksAsync(Guid id, PatchStudentMarksRequest request, CancellationToken ct = default);
+    Task<bool> DeleteStudentAsync(Guid id, CancellationToken ct = default);
 }
 
 public sealed class AcademicService : IAcademicService
@@ -44,7 +44,7 @@ public sealed class AcademicService : IAcademicService
         return courses.Select(MapToCourseDto).ToList();
     }
 
-    public async Task<CourseResponseDto?> GetCourseByIdAsync(int id, CancellationToken ct = default)
+    public async Task<CourseResponseDto?> GetCourseByIdAsync(Guid id, CancellationToken ct = default)
     {
         var course = await _courseRepo.GetByIdAsync(id, trackChanges: false, ct);
         return course is null ? null : MapToCourseDto(course);
@@ -62,7 +62,7 @@ public sealed class AcademicService : IAcademicService
         return MapToCourseDto(course);
     }
 
-    public async Task<CourseResponseDto?> UpdateCourseAsync(int id, UpdateCourseRequest request, CancellationToken ct = default)
+    public async Task<CourseResponseDto?> UpdateCourseAsync(Guid id, UpdateCourseRequest request, CancellationToken ct = default)
     {
         var course = await _courseRepo.GetByIdAsync(id, trackChanges: true, ct);
         if (course is null) return null;
@@ -76,7 +76,7 @@ public sealed class AcademicService : IAcademicService
         return MapToCourseDto(course);
     }
 
-    public async Task<bool> DeleteCourseAsync(int id, CancellationToken ct = default)
+    public async Task<bool> DeleteCourseAsync(Guid id, CancellationToken ct = default)
     {
         var course = await _courseRepo.GetByIdAsync(id, trackChanges: true, ct);
         if (course is null) return false;
@@ -87,13 +87,13 @@ public sealed class AcademicService : IAcademicService
     }
 
     public async Task<IReadOnlyList<StudentResponseDto>> GetStudentsAsync(
-        int? courseId = null, bool? passedOnly = null, CancellationToken ct = default)
+        Guid? courseId = null, bool? passedOnly = null, CancellationToken ct = default)
     {
         var students = await _studentRepo.GetFilteredAsync(courseId, passedOnly, _settings.PassMark, ct);
         return students.Select(s => MapToStudentDto(s)).ToList();
     }
 
-    public async Task<StudentResponseDto?> GetStudentByIdAsync(int id, CancellationToken ct = default)
+    public async Task<StudentResponseDto?> GetStudentByIdAsync(Guid id, CancellationToken ct = default)
     {
         var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: false, ct);
         return student is null ? null : MapToStudentDto(student);
@@ -102,7 +102,7 @@ public sealed class AcademicService : IAcademicService
     public async Task<StudentResponseDto> CreateStudentAsync(CreateStudentRequest request, CancellationToken ct = default)
     {
         var course = await _courseRepo.GetByIdAsync(request.CourseId, trackChanges: false, ct)
-            ?? throw new KeyNotFoundException($"Course with ID {request.CourseId} was not found.");
+            ?? throw new KeyNotFoundException($"Course with ID '{request.CourseId}' was not found.");
 
         if (await _studentRepo.ExistsByEmailAsync(request.Email, null, ct))
             throw new InvalidOperationException($"Email '{request.Email.Trim().ToLowerInvariant()}' is already registered.");
@@ -114,13 +114,13 @@ public sealed class AcademicService : IAcademicService
         return MapToStudentDto(student, course);
     }
 
-    public async Task<StudentResponseDto?> UpdateStudentAsync(int id, UpdateStudentRequest request, CancellationToken ct = default)
+    public async Task<StudentResponseDto?> UpdateStudentAsync(Guid id, UpdateStudentRequest request, CancellationToken ct = default)
     {
         var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return null;
 
         var course = await _courseRepo.GetByIdAsync(request.CourseId, trackChanges: false, ct)
-            ?? throw new KeyNotFoundException($"Course with ID {request.CourseId} was not found.");
+            ?? throw new KeyNotFoundException($"Course with ID '{request.CourseId}' was not found.");
 
         if (await _studentRepo.ExistsByEmailAsync(request.Email, excludeId: id, ct))
             throw new InvalidOperationException($"Email '{request.Email.Trim().ToLowerInvariant()}' is already registered to another student.");
@@ -131,7 +131,7 @@ public sealed class AcademicService : IAcademicService
         return MapToStudentDto(student, course);
     }
 
-    public async Task<StudentResponseDto?> PatchStudentMarksAsync(int id, PatchStudentMarksRequest request, CancellationToken ct = default)
+    public async Task<StudentResponseDto?> PatchStudentMarksAsync(Guid id, PatchStudentMarksRequest request, CancellationToken ct = default)
     {
         var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return null;
@@ -142,7 +142,7 @@ public sealed class AcademicService : IAcademicService
         return MapToStudentDto(student);
     }
 
-    public async Task<bool> DeleteStudentAsync(int id, CancellationToken ct = default)
+    public async Task<bool> DeleteStudentAsync(Guid id, CancellationToken ct = default)
     {
         var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return false;

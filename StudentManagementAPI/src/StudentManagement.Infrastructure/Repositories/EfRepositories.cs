@@ -12,16 +12,16 @@ public sealed class EfCourseRepository : ICourseRepository
     public EfCourseRepository(AppDbContext db) => _db = db;
 
     public async Task<IReadOnlyList<Course>> GetAllWithStudentsAsync(CancellationToken ct = default) =>
-        await _db.Courses.AsNoTracking().Include(c => c.Students).OrderBy(c => c.Id).ToListAsync(ct);
+        await _db.Courses.AsNoTracking().Include(c => c.Students).OrderBy(c => c.Code).ToListAsync(ct);
 
-    public async Task<Course?> GetByIdAsync(int id, bool trackChanges = false, CancellationToken ct = default)
+    public async Task<Course?> GetByIdAsync(Guid id, bool trackChanges = false, CancellationToken ct = default)
     {
         IQueryable<Course> query = _db.Courses;
         if (!trackChanges) query = query.AsNoTracking();
         return await query.FirstOrDefaultAsync(c => c.Id == id, ct);
     }
 
-    public async Task<bool> ExistsByCodeAsync(string code, int? excludeId = null, CancellationToken ct = default)
+    public async Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null, CancellationToken ct = default)
     {
         var normalized = code.Trim().ToUpperInvariant();
         return await _db.Courses.AnyAsync(
@@ -43,7 +43,7 @@ public sealed class EfStudentRepository : IStudentRepository
     public EfStudentRepository(AppDbContext db) => _db = db;
 
     public async Task<IReadOnlyList<Student>> GetFilteredAsync(
-        int? courseId, bool? passedOnly, double passMark, CancellationToken ct = default)
+        Guid? courseId, bool? passedOnly, double passMark, CancellationToken ct = default)
     {
         IQueryable<Student> query = _db.Students
             .AsNoTracking()
@@ -57,17 +57,17 @@ public sealed class EfStudentRepository : IStudentRepository
                 ? query.Where(s => s.Marks >= passMark)
                 : query.Where(s => s.Marks < passMark);
 
-        return await query.OrderBy(s => s.Id).ToListAsync(ct);
+        return await query.OrderBy(s => s.Name).ToListAsync(ct);
     }
 
-    public async Task<Student?> GetByIdWithCourseAsync(int id, bool trackChanges = false, CancellationToken ct = default)
+    public async Task<Student?> GetByIdWithCourseAsync(Guid id, bool trackChanges = false, CancellationToken ct = default)
     {
         IQueryable<Student> query = _db.Students.Include(s => s.Course);
         if (!trackChanges) query = query.AsNoTracking();
         return await query.FirstOrDefaultAsync(s => s.Id == id, ct);
     }
 
-    public async Task<bool> ExistsByEmailAsync(string email, int? excludeId = null, CancellationToken ct = default)
+    public async Task<bool> ExistsByEmailAsync(string email, Guid? excludeId = null, CancellationToken ct = default)
     {
         var normalized = email.Trim().ToLowerInvariant();
         return await _db.Students.AnyAsync(

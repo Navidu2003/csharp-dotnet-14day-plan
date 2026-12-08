@@ -4,7 +4,7 @@ namespace StudentManagement.Domain.Entities;
 
 public class Course
 {
-    public int Id { get; private set; }
+    public Guid Id { get; private set; } = Guid.NewGuid();
     public string Code { get; private set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
     public int Credits { get; private set; }
@@ -17,6 +17,7 @@ public class Course
 
     public Course(string code, string name, int credits)
     {
+        Id = Guid.NewGuid();
         UpdateDetails(code, name, credits);
         CreatedAtUtc = DateTime.UtcNow;
     }
