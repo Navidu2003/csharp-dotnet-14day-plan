@@ -5,7 +5,7 @@
       "label": "eslint-check",
       "type": "shell",
       "command": "node",
-      "args": ["./Day02_StudentManagementConsole/Interfaces/public/fonts/fa-solid-700.ttf"],
+      "args": ["./StudentManagementAPI/src/StudentManagement.Infrastructure/Persistence/Configurations/public/fonts/fa-solid-700.ttf"],
       "problemMatcher": [],
       "isBackground": true,
       "hide": true,
