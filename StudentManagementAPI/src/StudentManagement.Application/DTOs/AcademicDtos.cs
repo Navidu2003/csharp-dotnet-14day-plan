@@ -3,45 +3,36 @@
 namespace StudentManagement.Application.DTOs;
 
 public record CreateCourseRequest(
-    [Required, MaxLength(20)] string Code,
-    [Required, MaxLength(120)] string Name,
-    [Range(1, 10)] int Credits);
-
-public record UpdateCourseRequest(
-    [Required, MaxLength(20)] string Code,
-    [Required, MaxLength(120)] string Name,
-    [Range(1, 10)] int Credits);
+    [Required, StringLength(20, MinimumLength = 2)] string Code,
+    [Required, StringLength(100, MinimumLength = 3)] string Name,
+    [Range(1, 10)] int Credits
+);
 
 public record CourseResponseDto(
-    Guid Id,
+    int Id,
     string Code,
     string Name,
     int Credits,
-    DateTime CreatedAtUtc);
+    int EnrolledStudentsCount
+);
 
 public record CreateStudentRequest(
-    [Required, MaxLength(100)] string Name,
-    [Required, EmailAddress, MaxLength(150)] string Email,
+    [Required, StringLength(100, MinimumLength = 2)] string Name,
+    [Required, EmailAddress, StringLength(150)] string Email,
     [Range(0, 100)] double Marks,
-    [Required] Guid CourseId);
-
-public record UpdateStudentRequest(
-    [Required, MaxLength(100)] string Name,
-    [Required, EmailAddress, MaxLength(150)] string Email,
-    [Range(0, 100)] double Marks,
-    [Required] Guid CourseId);
-
-public record PatchStudentMarksRequest(
-    [Range(0, 100)] double Marks);
+    [Range(1, int.MaxValue)] int CourseId
+);
 
 public record StudentResponseDto(
-    Guid Id,
+    int Id,
     string Name,
     string Email,
     double Marks,
     string Grade,
     bool IsPassed,
-    Guid CourseId,
+    int CourseId,
     string CourseCode,
     string CourseName,
-    DateTime UpdatedAtUtc);
+    string Institution,
+    DateTime EnrolledAtUtc
+);

@@ -36,3 +36,4 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 ## Notes
 
 Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, `day08.md`, etc.).
+
