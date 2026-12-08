@@ -5,44 +5,79 @@ using StudentManagement.Infrastructure.Persistence;
 
 namespace StudentManagement.Infrastructure.Repositories;
 
-public class EfCourseRepository : ICourseRepository
+public sealed class EfCourseRepository : ICourseRepository
 {
-    private readonly AppDbContext _context;
-    public EfCourseRepository(AppDbContext context) => _context = context;
+    private readonly AppDbContext _db;
 
-    public async Task<IReadOnlyList<Course>> GetAllWithStudentsAsync(CancellationToken ct = default)
-        => await _context.Courses.AsNoTracking().Include(c => c.Students).ToListAsync(ct);
+    public EfCourseRepository(AppDbContext db) => _db = db;
 
-    public async Task<Course?> GetByIdAsync(int id, CancellationToken ct = default)
-        => await _context.Courses.FirstOrDefaultAsync(c => c.Id == id, ct);
+    public async Task<IReadOnlyList<Course>> GetAllWithStudentsAsync(CancellationToken ct = default) =>
+        await _db.Courses.AsNoTracking().Include(c => c.Students).OrderBy(c => c.Id).ToListAsync(ct);
 
-    public async Task<bool> ExistsByCodeAsync(string code, CancellationToken ct = default)
-        => await _context.Courses.AnyAsync(c => c.Code == code, ct);
+    public async Task<Course?> GetByIdAsync(int id, bool trackChanges = false, CancellationToken ct = default)
+    {
+        IQueryable<Course> query = _db.Courses;
+        if (!trackChanges) query = query.AsNoTracking();
+        return await query.FirstOrDefaultAsync(c => c.Id == id, ct);
+    }
 
-    public async Task AddAsync(Course course, CancellationToken ct = default)
-        => await _context.Courses.AddAsync(course, ct);
+    public async Task<bool> ExistsByCodeAsync(string code, int? excludeId = null, CancellationToken ct = default)
+    {
+        var normalized = code.Trim().ToUpperInvariant();
+        return await _db.Courses.AnyAsync(
+            c => c.Code == normalized && (!excludeId.HasValue || c.Id != excludeId.Value), ct);
+    }
 
-    public async Task SaveChangesAsync(CancellationToken ct = default)
-        => await _context.SaveChangesAsync(ct);
+    public async Task AddAsync(Course course, CancellationToken ct = default) =>
+        await _db.Courses.AddAsync(course, ct);
+
+    public void Remove(Course course) => _db.Courses.Remove(course);
+
+    public Task SaveChangesAsync(CancellationToken ct = default) => _db.SaveChangesAsync(ct);
 }
 
-public class EfStudentRepository : IStudentRepository
+public sealed class EfStudentRepository : IStudentRepository
 {
-    private readonly AppDbContext _context;
-    public EfStudentRepository(AppDbContext context) => _context = context;
+    private readonly AppDbContext _db;
 
-    public async Task<IReadOnlyList<Student>> GetAllWithCourseAsync(CancellationToken ct = default)
-        => await _context.Students.AsNoTracking().Include(s => s.Course).ToListAsync(ct);
+    public EfStudentRepository(AppDbContext db) => _db = db;
 
-    public async Task<Student?> GetByIdWithCourseAsync(int id, CancellationToken ct = default)
-        => await _context.Students.AsNoTracking().Include(s => s.Course).FirstOrDefaultAsync(s => s.Id == id, ct);
+    public async Task<IReadOnlyList<Student>> GetFilteredAsync(
+        int? courseId, bool? passedOnly, double passMark, CancellationToken ct = default)
+    {
+        IQueryable<Student> query = _db.Students
+            .AsNoTracking()
+            .Include(s => s.Course);
 
-    public async Task<bool> ExistsByEmailAsync(string email, CancellationToken ct = default)
-        => await _context.Students.AnyAsync(s => s.Email == email, ct);
+        if (courseId.HasValue)
+            query = query.Where(s => s.CourseId == courseId.Value);
 
-    public async Task AddAsync(Student student, CancellationToken ct = default)
-        => await _context.Students.AddAsync(student, ct);
+        if (passedOnly.HasValue)
+            query = passedOnly.Value
+                ? query.Where(s => s.Marks >= passMark)
+                : query.Where(s => s.Marks < passMark);
 
-    public async Task SaveChangesAsync(CancellationToken ct = default)
-        => await _context.SaveChangesAsync(ct);
+        return await query.OrderBy(s => s.Id).ToListAsync(ct);
+    }
+
+    public async Task<Student?> GetByIdWithCourseAsync(int id, bool trackChanges = false, CancellationToken ct = default)
+    {
+        IQueryable<Student> query = _db.Students.Include(s => s.Course);
+        if (!trackChanges) query = query.AsNoTracking();
+        return await query.FirstOrDefaultAsync(s => s.Id == id, ct);
+    }
+
+    public async Task<bool> ExistsByEmailAsync(string email, int? excludeId = null, CancellationToken ct = default)
+    {
+        var normalized = email.Trim().ToLowerInvariant();
+        return await _db.Students.AnyAsync(
+            s => s.Email == normalized && (!excludeId.HasValue || s.Id != excludeId.Value), ct);
+    }
+
+    public async Task AddAsync(Student student, CancellationToken ct = default) =>
+        await _db.Students.AddAsync(student, ct);
+
+    public void Remove(Student student) => _db.Students.Remove(student);
+
+    public Task SaveChangesAsync(CancellationToken ct = default) => _db.SaveChangesAsync(ct);
 }
