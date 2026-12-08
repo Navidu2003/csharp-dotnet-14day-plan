@@ -1,20 +1,21 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using StudentManagement.Application.DTOs;
 using StudentManagement.Application.Services;
-using StudentManagement.Domain.Exceptions;
 
 namespace StudentManagement.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class StudentsController : ControllerBase
+public sealed class StudentsController : ControllerBase
 {
-    private readonly IAcademicService _service;
-    public StudentsController(IAcademicService service) => _service = service;
+    private readonly AcademicService _service;
+
+    public StudentsController(AcademicService service) => _service = service;
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<StudentResponseDto>>> GetAll(CancellationToken ct)
-        => Ok(await _service.GetStudentsAsync(ct));
+    public async Task<ActionResult<IReadOnlyList<StudentResponseDto>>> GetAll(
+        [FromQuery] int? courseId, [FromQuery] bool? passedOnly, CancellationToken ct) =>
+        Ok(await _service.GetStudentsAsync(courseId, passedOnly, ct));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<StudentResponseDto>> GetById(int id, CancellationToken ct)
@@ -24,17 +25,30 @@ public class StudentsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<StudentResponseDto>> Create([FromBody] CreateStudentRequest request, CancellationToken ct)
+    public async Task<ActionResult<StudentResponseDto>> Create(CreateStudentRequest request, CancellationToken ct)
     {
-        try
-        {
-            var (created, error, data) = await _service.CreateStudentAsync(request, ct);
-            if (!created) return BadRequest(new { message = error });
-            return CreatedAtAction(nameof(GetById), new { id = data!.Id }, data);
-        }
-        catch (DomainException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        var created = await _service.CreateStudentAsync(request, ct);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<StudentResponseDto>> Update(int id, UpdateStudentRequest request, CancellationToken ct)
+    {
+        var updated = await _service.UpdateStudentAsync(id, request, ct);
+        return updated is null ? NotFound(new { message = $"Student {id} not found." }) : Ok(updated);
+    }
+
+    [HttpPatch("{id:int}/marks")]
+    public async Task<ActionResult<StudentResponseDto>> PatchMarks(int id, PatchStudentMarksRequest request, CancellationToken ct)
+    {
+        var updated = await _service.PatchStudentMarksAsync(id, request, ct);
+        return updated is null ? NotFound(new { message = $"Student {id} not found." }) : Ok(updated);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        var deleted = await _service.DeleteStudentAsync(id, ct);
+        return deleted ? NoContent() : NotFound(new { message = $"Student {id} not found." });
     }
 }

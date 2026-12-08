@@ -8,19 +8,26 @@ public class Course
     public string Code { get; private set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
     public int Credits { get; private set; }
+    public DateTime CreatedAtUtc { get; private set; } = DateTime.UtcNow;
 
-    // Navigation Property (1 Course -> Many Students)
-    public ICollection<Student> Students { get; private set; } = new List<Student>();
+    private readonly List<Student> _students = new();
+    public IReadOnlyCollection<Student> Students => _students.AsReadOnly();
 
-    private Course() { } // EF Core සඳහා අවශ්‍යයි
+    private Course() { }
 
     public Course(string code, string name, int credits)
     {
+        UpdateDetails(code, name, credits);
+        CreatedAtUtc = DateTime.UtcNow;
+    }
+
+    public void UpdateDetails(string code, string name, int credits)
+    {
         if (string.IsNullOrWhiteSpace(code))
-            throw new DomainException("Course code is required.");
+            throw new DomainException("Course code cannot be empty.");
         if (string.IsNullOrWhiteSpace(name))
-            throw new DomainException("Course name is required.");
-        if (credits <= 0 || credits > 10)
+            throw new DomainException("Course name cannot be empty.");
+        if (credits < 1 || credits > 10)
             throw new DomainException("Credits must be between 1 and 10.");
 
         Code = code.Trim().ToUpperInvariant();

@@ -3,25 +3,36 @@
 namespace StudentManagement.Application.DTOs;
 
 public record CreateCourseRequest(
-    [Required, StringLength(20, MinimumLength = 2)] string Code,
-    [Required, StringLength(100, MinimumLength = 3)] string Name,
-    [Range(1, 10)] int Credits
-);
+    [Required, MaxLength(20)] string Code,
+    [Required, MaxLength(120)] string Name,
+    [Range(1, 10)] int Credits);
+
+public record UpdateCourseRequest(
+    [Required, MaxLength(20)] string Code,
+    [Required, MaxLength(120)] string Name,
+    [Range(1, 10)] int Credits);
 
 public record CourseResponseDto(
     int Id,
     string Code,
     string Name,
     int Credits,
-    int EnrolledStudentsCount
-);
+    DateTime CreatedAtUtc);
 
 public record CreateStudentRequest(
-    [Required, StringLength(100, MinimumLength = 2)] string Name,
-    [Required, EmailAddress, StringLength(150)] string Email,
+    [Required, MaxLength(100)] string Name,
+    [Required, EmailAddress, MaxLength(150)] string Email,
     [Range(0, 100)] double Marks,
-    [Range(1, int.MaxValue)] int CourseId
-);
+    [Range(1, int.MaxValue)] int CourseId);
+
+public record UpdateStudentRequest(
+    [Required, MaxLength(100)] string Name,
+    [Required, EmailAddress, MaxLength(150)] string Email,
+    [Range(0, 100)] double Marks,
+    [Range(1, int.MaxValue)] int CourseId);
+
+public record PatchStudentMarksRequest(
+    [Range(0, 100)] double Marks);
 
 public record StudentResponseDto(
     int Id,
@@ -33,6 +44,4 @@ public record StudentResponseDto(
     int CourseId,
     string CourseCode,
     string CourseName,
-    string Institution,
-    DateTime EnrolledAtUtc
-);
+    DateTime UpdatedAtUtc);
