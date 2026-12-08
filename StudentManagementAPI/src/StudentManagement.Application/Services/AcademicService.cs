@@ -6,7 +6,23 @@ using StudentManagement.Domain.Entities;
 
 namespace StudentManagement.Application.Services;
 
-public sealed class AcademicService
+public interface IAcademicService
+{
+    Task<IReadOnlyList<CourseResponseDto>> GetCoursesAsync(CancellationToken ct = default);
+    Task<CourseResponseDto?> GetCourseByIdAsync(int id, CancellationToken ct = default);
+    Task<CourseResponseDto> CreateCourseAsync(CreateCourseRequest request, CancellationToken ct = default);
+    Task<CourseResponseDto?> UpdateCourseAsync(int id, UpdateCourseRequest request, CancellationToken ct = default);
+    Task<bool> DeleteCourseAsync(int id, CancellationToken ct = default);
+
+    Task<IReadOnlyList<StudentResponseDto>> GetStudentsAsync(int? courseId = null, bool? passedOnly = null, CancellationToken ct = default);
+    Task<StudentResponseDto?> GetStudentByIdAsync(int id, CancellationToken ct = default);
+    Task<StudentResponseDto> CreateStudentAsync(CreateStudentRequest request, CancellationToken ct = default);
+    Task<StudentResponseDto?> UpdateStudentAsync(int id, UpdateStudentRequest request, CancellationToken ct = default);
+    Task<StudentResponseDto?> PatchStudentMarksAsync(int id, PatchStudentMarksRequest request, CancellationToken ct = default);
+    Task<bool> DeleteStudentAsync(int id, CancellationToken ct = default);
+}
+
+public sealed class AcademicService : IAcademicService
 {
     private readonly ICourseRepository _courseRepo;
     private readonly IStudentRepository _studentRepo;
