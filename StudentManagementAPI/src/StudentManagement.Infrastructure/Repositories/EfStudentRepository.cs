@@ -29,7 +29,7 @@ public sealed class EfStudentRepository : IStudentRepository
         return await query.OrderBy(s => s.Id).ToListAsync(ct);
     }
 
-    public async Task<Student?> GetByIdAsync(int id, bool trackChanges = false, CancellationToken ct = default)
+    public async Task<Student?> GetByIdWithCourseAsync(int id, bool trackChanges = false, CancellationToken ct = default)
     {
         IQueryable<Student> query = _db.Students.Include(s => s.Course);
         if (!trackChanges) query = query.AsNoTracking();

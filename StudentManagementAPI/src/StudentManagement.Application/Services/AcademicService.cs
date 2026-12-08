@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
-using StudentManagement.Application.Configuration;
 using StudentManagement.Application.DTOs;
 using StudentManagement.Application.Interfaces;
+using StudentManagement.Application.Options;
 using StudentManagement.Domain.Entities;
 
 namespace StudentManagement.Application.Services;
@@ -24,7 +24,7 @@ public sealed class AcademicService
 
     public async Task<IReadOnlyList<CourseResponseDto>> GetCoursesAsync(CancellationToken ct = default)
     {
-        var courses = await _courseRepo.GetAllAsync(ct);
+        var courses = await _courseRepo.GetAllWithStudentsAsync(ct);
         return courses.Select(MapToCourseDto).ToList();
     }
 
@@ -79,7 +79,7 @@ public sealed class AcademicService
 
     public async Task<StudentResponseDto?> GetStudentByIdAsync(int id, CancellationToken ct = default)
     {
-        var student = await _studentRepo.GetByIdAsync(id, trackChanges: false, ct);
+        var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: false, ct);
         return student is null ? null : MapToStudentDto(student);
     }
 
@@ -100,7 +100,7 @@ public sealed class AcademicService
 
     public async Task<StudentResponseDto?> UpdateStudentAsync(int id, UpdateStudentRequest request, CancellationToken ct = default)
     {
-        var student = await _studentRepo.GetByIdAsync(id, trackChanges: true, ct);
+        var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return null;
 
         var course = await _courseRepo.GetByIdAsync(request.CourseId, trackChanges: false, ct)
@@ -117,7 +117,7 @@ public sealed class AcademicService
 
     public async Task<StudentResponseDto?> PatchStudentMarksAsync(int id, PatchStudentMarksRequest request, CancellationToken ct = default)
     {
-        var student = await _studentRepo.GetByIdAsync(id, trackChanges: true, ct);
+        var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return null;
 
         student.UpdateMarks(request.Marks);
@@ -128,7 +128,7 @@ public sealed class AcademicService
 
     public async Task<bool> DeleteStudentAsync(int id, CancellationToken ct = default)
     {
-        var student = await _studentRepo.GetByIdAsync(id, trackChanges: true, ct);
+        var student = await _studentRepo.GetByIdWithCourseAsync(id, trackChanges: true, ct);
         if (student is null) return false;
 
         _studentRepo.Remove(student);

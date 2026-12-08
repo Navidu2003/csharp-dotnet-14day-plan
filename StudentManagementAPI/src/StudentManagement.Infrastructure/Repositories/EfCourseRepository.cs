@@ -11,8 +11,8 @@ public sealed class EfCourseRepository : ICourseRepository
 
     public EfCourseRepository(AppDbContext db) => _db = db;
 
-    public async Task<IReadOnlyList<Course>> GetAllAsync(CancellationToken ct = default) =>
-        await _db.Courses.AsNoTracking().OrderBy(c => c.Id).ToListAsync(ct);
+    public async Task<IReadOnlyList<Course>> GetAllWithStudentsAsync(CancellationToken ct = default) =>
+        await _db.Courses.AsNoTracking().Include(c => c.Students).OrderBy(c => c.Id).ToListAsync(ct);
 
     public async Task<Course?> GetByIdAsync(int id, bool trackChanges = false, CancellationToken ct = default)
     {
