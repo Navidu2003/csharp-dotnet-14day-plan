@@ -10,12 +10,14 @@ public class Student
     public double Marks { get; private set; }
     public int CourseId { get; private set; }
     public Course? Course { get; private set; }
+    public DateTime EnrolledAtUtc { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAtUtc { get; private set; } = DateTime.UtcNow;
 
     private Student() { }
 
     public Student(string name, string email, double marks, int courseId)
     {
+        EnrolledAtUtc = DateTime.UtcNow;
         UpdateDetails(name, email, marks, courseId);
     }
 
