@@ -16,7 +16,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | 08 | PostgreSQL and Entity Framework Core (Code-First & migrations) | Completed - `StudentManagementAPI` |
 | 09 | Complete CRUD operations with EF Core | Completed - `Day09_StudentManagementCrudGuid` |
 | 10 | DTO validation, JWT authentication, and authorization | Completed - `Day10_ValidationJwtAuth` |
-| 11 | Production API features: global error handling, logging, pagination, and CORS | Planned |
+| 11 | Production API features: global error handling, logging, pagination, and CORS | Completed - Day11_StudentManagement |
 | 12 | Clean Architecture, CQRS, and automated testing (xUnit & Moq) | Planned |
 | 13 | Deployment, Docker, Docker Compose, and GitHub Actions CI/CD | Planned |
 | 14 | Capstone - Task Management Web API integration and review | Planned |
@@ -38,3 +38,4 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 ## Notes
 
 Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, `day08.md`, `day09.md`, `day10.md`, etc.).
+
