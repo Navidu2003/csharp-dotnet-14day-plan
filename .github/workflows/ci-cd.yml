@@ -1,0 +1,39 @@
+﻿name: Day 13 - .NET 10 Build, Test & Docker CI
+
+on:
+  push:
+    branches: [ "main", "day-13" ]
+    paths:
+      - "Day13_StudentManagementDocker/**"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Day13_StudentManagementDocker
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore Dependencies
+        run: dotnet restore StudentManagement.slnx
+
+      - name: Build Solution (Release)
+        run: dotnet build StudentManagement.slnx --configuration Release --no-restore
+
+      - name: Run xUnit & Moq Unit Tests
+        run: dotnet test StudentManagement.UnitTests/StudentManagement.UnitTests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Build Production Docker Image
+        run: docker build -t studentmanagement-api:ci .
