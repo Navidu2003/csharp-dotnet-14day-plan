@@ -1,0 +1,37 @@
+﻿services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: studentmanagement-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: StudentManagementDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: StrongPassword123!
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d StudentManagementDb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: studentmanagement-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      EnableSwagger: "true"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=StudentManagementDb;Username=postgres;Password=StrongPassword123!"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
