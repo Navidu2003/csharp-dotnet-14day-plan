@@ -1,0 +1,22 @@
+services:
+  taskflow-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: day14-taskflow-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/taskmanagement.db
+      - Jwt__SecretKey=SuperSecretCapstoneSigningKeyForDay14_TaskFlow2026!
+    volumes:
+      - taskflow_sqlite_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  taskflow_sqlite_data:

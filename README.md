@@ -1,4 +1,4 @@
-﻿# C# & .NET 14-Day Intensive Study Plan
+# C# & .NET 14-Day Intensive Study Plan
 
 A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web API backed by PostgreSQL, EF Core, Clean Architecture, and CQRS.
 
@@ -19,7 +19,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 | 11 | Production API features: global error handling, logging, pagination, and CORS | Completed - `Day11_StudentManagement` |
 | 12 | Clean Architecture, CQRS, and automated testing (xUnit & Moq) | Completed - `Day12_StudentManagementCqrs` |
 | 13 | Deployment, Docker, Docker Compose, and GitHub Actions CI/CD | Completed - `Day13_StudentManagementDocker` |
-| 14 | Capstone - Task Management Web API integration and review | Planned |
+| 14 | Capstone - Task Management Web API integration and review | Completed - Day14_TaskManagementCapstone |
 
 ## Projects
 
@@ -30,7 +30,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 - **`Day05_ModernCSharpAsync`**: Async Student Management app using Generic Repository, immutable C# Records, Nullable Reference Types, and `Task.WhenAll`.
 - **`Day06_AspNetCoreWebApi`**: RESTful ASP.NET Core Web API with CRUD, query filtering, LINQ analytics, DTO validation, DI lifetimes (`Singleton`/`Scoped`/`Transient`), custom middlewares, and Swagger UI.
 - **`Day07_LayeredDiArchitecture`**: Multi-project Clean Layered Web API (`Domain`, `Application`, `Infrastructure`, `Api`) featuring modular DI extensions, `IOptions`, `IServiceScopeFactory` background worker, and .NET 8 Keyed Services.
-- **`StudentManagementAPI`**: ASP.NET Core Web API backed by PostgreSQL and Entity Framework Core 8 (Code-First migrations, Fluent API configurations, and 1-to-Many Course–Student relationships).
+- **`StudentManagementAPI`**: ASP.NET Core Web API backed by PostgreSQL and Entity Framework Core 8 (Code-First migrations, Fluent API configurations, and 1-to-Many Course�Student relationships).
 - **`Day09_StudentManagementCrudGuid`**: Clean Architecture Student Management Web API with `Guid`/`UUID` primary and foreign keys, full CRUD (`PUT`, `PATCH`, `DELETE`), EF Core query filtering, and Global Exception Handling middleware.
 - **`Day10_ValidationJwtAuth`**: Clean Architecture Student Management Web API with Data Annotations DTO validation, password hashing, HMAC-SHA256 JWT authentication (`register`/`login`), role-based authorization (`Admin` and `Student`), and Swagger Bearer token support.
 - **`Day11_StudentManagement`**: Production-minded 4-layer Clean Architecture Student Management Web API (.NET 10 & PostgreSQL 17) with database-level pagination, `ILIKE` search filtering, sorting, RFC 7807 `ProblemDetails` global exception middleware, `IMemoryCache` with invalidation, fixed-window rate limiting, CORS, `/health` check, and background health monitor worker.
@@ -41,6 +41,7 @@ A focused roadmap from C# fundamentals to a production-minded ASP.NET Core Web A
 ## Notes
 
 Daily study notes are documented in the `notes/` directory (`day01.md`, `day02.md`, `day03.md`, `day04.md`, `day05.md`, `day06.md`, `day07.md`, `day08.md`, `day09.md`, `day10.md`,`day11.md`,`day12.md`,`day13.md` etc.).
+
 
 
 
